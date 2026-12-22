@@ -5,6 +5,7 @@ complete contract. Leave the instance and other input data unchanged.
 """
 from __future__ import annotations
 
+from collections import deque
 import math
 import random
 
@@ -319,6 +320,53 @@ def forward_check(instance, assignment, domains, assigned_exam):
     return _forward_check_with_stats(instance, assignment, domains, assigned_exam, stats=None)
 
 
+def _revise(instance, domains, xi, xj):
+    revised = False
+    kept = []
+    dj = domains[xj]
+    for vi in domains[xi]:
+        if any(not pair_conflicts(instance, xi, vi, xj, vj) for vj in dj):
+            kept.append(vi)
+        else:
+            revised = True
+    if revised:
+        domains[xi] = kept
+    return revised
+
+
+def ac3(instance, domains):
+    """Bonus: Return arc-consistent domains or None if a domain becomes empty."""
+    exam_ids = [exam["id"] for exam in instance["exams"]]
+    pruned = _copy_domains(domains)
+
+    if any(not pruned.get(eid) for eid in exam_ids):
+        return None
+
+    queue = deque(
+        (xi, xj)
+        for xi in exam_ids
+        for xj in exam_ids
+        if xi != xj
+    )
+    in_queue = set(queue)
+
+    while queue:
+        xi, xj = queue.popleft()
+        in_queue.discard((xi, xj))
+
+        if _revise(instance, pruned, xi, xj):
+            if not pruned[xi]:
+                return None
+            for xk in exam_ids:
+                if xk != xi and xk != xj:
+                    arc = (xk, xi)
+                    if arc not in in_queue:
+                        queue.append(arc)
+                        in_queue.add(arc)
+
+    return pruned
+
+
 def _neighbor_count(exam_ids, domains, state):
     total = 0
     for exam_id in exam_ids:
@@ -403,7 +451,7 @@ def accept_move(delta, temperature, u):
     return u < math.exp(-delta / temp)
 
 
-def _solve_csp(instance, use_mrv, use_fc, max_nodes, trace_enabled):
+def _solve_csp(instance, use_mrv, use_fc, max_nodes, trace_enabled, use_ac3=False):
     exam_ids = [exam["id"] for exam in instance["exams"]]
     stats = _empty_stats()
     trace = []
@@ -418,6 +466,29 @@ def _solve_csp(instance, use_mrv, use_fc, max_nodes, trace_enabled):
             "stats": stats,
             "trace": trace,
         }
+
+    if use_ac3:
+        before_ac3 = _copy_domains(domains)
+        pruned_domains = ac3(instance, domains)
+        if trace_enabled:
+            trace.append({
+                "event": "ac3",
+                "before": before_ac3,
+                "after": None if pruned_domains is None else _copy_domains(pruned_domains),
+            })
+        if pruned_domains is None:
+            return {
+                "status": "UNSAT",
+                "assignment": None,
+                "reason": "ac3_inconsistent",
+                "metrics": None,
+                "stats": stats,
+                "trace": trace,
+            }
+        before_count = sum(len(before_ac3[eid]) for eid in exam_ids)
+        after_count = sum(len(pruned_domains[eid]) for eid in exam_ids)
+        stats["ac3_pruned_values"] = before_count - after_count
+        domains = pruned_domains
 
     budget_hit = False
 
@@ -701,15 +772,18 @@ def solve(instance, method, config=None):
     trace_enabled = bool(cfg.get("trace", False))
 
     csp_modes = {
-        "bt": (False, False),
-        "bt_mrv": (True, False),
-        "bt_fc": (False, True),
-        "bt_mrv_fc": (True, True),
+        "bt": (False, False, False),
+        "bt_mrv": (True, False, False),
+        "bt_fc": (False, True, False),
+        "bt_mrv_fc": (True, True, False),
+        "bt_mrv_fc_ac3": (True, True, True),
     }
     if method in csp_modes:
         max_nodes = _validate_positive_int(cfg.get("max_nodes", 100000), "max_nodes")
-        use_mrv, use_fc = csp_modes[method]
-        return _solve_csp(instance, use_mrv, use_fc, max_nodes, trace_enabled)
+        use_mrv, use_fc, use_ac3 = csp_modes[method]
+        return _solve_csp(
+            instance, use_mrv, use_fc, max_nodes, trace_enabled, use_ac3=use_ac3
+        )
 
     if method in ("hill_climbing", "simulated_annealing"):
         max_evaluations = _validate_positive_int(
@@ -772,16 +846,7 @@ def solve(instance, method, config=None):
             trace_enabled,
         )
 
-    if method == "bt_mrv_fc_ac3":
-        raise NotImplementedError("روش bt_mrv_fc_ac3 هنوز پیاده‌سازی نشده است.")
-
     raise ValueError(f"Unknown method: {method}")
-
-
-def ac3(instance, domains):
-    """Bonus: Return arc-consistent domains or None if a domain becomes empty."""
-    # TODO (optional): Implement AC-3.
-    raise NotImplementedError('تابع ac3 را در submission.py تکمیل کنید.')
 
 
 def repair_sequence(instance, closure_batches, config=None):
