@@ -6,6 +6,7 @@ complete contract. Leave the instance and other input data unchanged.
 from __future__ import annotations
 
 from collections import deque
+import copy
 import math
 import random
 
@@ -855,5 +856,98 @@ def repair_sequence(instance, closure_batches, config=None):
     Call solve for each stage. Use the last successful timetable as the
     reference for counting changes in the next stage.
     """
-    # TODO: Implement this function.
-    raise NotImplementedError('تابع repair_sequence را در submission.py تکمیل کنید.')
+    base_cfg = dict(config or {})
+    base_cfg.pop("initial_assignment", None)
+    base_seed = base_cfg.get("seed", 0)
+    if not isinstance(base_seed, int) or isinstance(base_seed, bool):
+        raise ValueError("seed must be an integer.")
+
+    accumulated_closures = copy.deepcopy(instance["closures"])
+    reference = _copy_assignment(instance["original_schedule"])
+    last_successful = _copy_assignment(instance["original_schedule"])
+    batches = [[]] + [list(batch) for batch in closure_batches]
+
+    stages = []
+    completed_stages = 0
+
+    for index, batch in enumerate(batches):
+        accumulated_closures.extend(copy.deepcopy(batch))
+        stage_closures = copy.deepcopy(accumulated_closures)
+        stage_before = _copy_assignment(reference)
+
+        stage_instance = copy.deepcopy(instance)
+        stage_instance["original_schedule"] = _copy_assignment(stage_before)
+        stage_instance["closures"] = copy.deepcopy(stage_closures)
+
+        stage_cfg = copy.deepcopy(base_cfg)
+        stage_cfg["seed"] = base_seed + index
+
+        baseline = solve(stage_instance, "bt_mrv_fc", copy.deepcopy(stage_cfg))
+        if baseline["status"] != "SOLVED":
+            stages.append({
+                "index": index,
+                "before": stage_before,
+                "closures": stage_closures,
+                "baseline": baseline,
+                "hill_climbing": None,
+                "simulated_annealing": None,
+                "selected_method": None,
+                "assignment": None,
+                "metrics": None,
+                "status": baseline["status"],
+            })
+            return {
+                "status": baseline["status"],
+                "completed_stages": completed_stages,
+                "final_assignment": _copy_assignment(last_successful),
+                "stages": stages,
+            }
+
+        hc_cfg = copy.deepcopy(stage_cfg)
+        hc_cfg["initial_assignment"] = _copy_assignment(baseline["assignment"])
+        hc_result = solve(stage_instance, "hill_climbing", hc_cfg)
+
+        sa_cfg = copy.deepcopy(stage_cfg)
+        sa_cfg["initial_assignment"] = _copy_assignment(baseline["assignment"])
+        sa_result = solve(stage_instance, "simulated_annealing", sa_cfg)
+
+        selected_method = "bt_mrv_fc"
+        selected_result = baseline
+        for name, candidate in (
+                ("hill_climbing", hc_result),
+                ("simulated_annealing", sa_result),
+        ):
+            if (
+                    candidate["status"] == "SOLVED"
+                    and candidate["metrics"]["cost"] < selected_result["metrics"]["cost"]
+            ):
+                selected_method = name
+                selected_result = candidate
+
+        chosen_assignment = _copy_assignment(selected_result["assignment"])
+        chosen_metrics = dict(selected_result["metrics"])
+
+        stages.append({
+            "index": index,
+            "before": stage_before,
+            "closures": stage_closures,
+            "baseline": baseline,
+            "hill_climbing": hc_result,
+            "simulated_annealing": sa_result,
+            "selected_method": selected_method,
+            "assignment": chosen_assignment,
+            "metrics": chosen_metrics,
+            "status": "SOLVED",
+        })
+
+        reference = _copy_assignment(chosen_assignment)
+        last_successful = _copy_assignment(chosen_assignment)
+        completed_stages += 1
+
+    return {
+        "status": "SOLVED",
+        "completed_stages": completed_stages,
+        "final_assignment": _copy_assignment(last_successful),
+        "stages": stages,
+    }
+
