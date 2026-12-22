@@ -1,0 +1,44 @@
+{
+  "id": "no_neighbors",
+  "num_slots": 1,
+  "rooms": [
+    {
+      "id": "R1",
+      "capacity": 80,
+      "features": [],
+      "available_slots": [
+        1
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "A",
+      "students": 20,
+      "duration": 1,
+      "instructor": "P1",
+      "groups": [],
+      "required_features": [],
+      "allowed_slots": [
+        1
+      ]
+    }
+  ],
+  "instructors": [
+    {
+      "id": "P1",
+      "available_slots": [
+        1
+      ]
+    }
+  ],
+  "original_schedule": {
+    "A": [
+      1,
+      "R1"
+    ]
+  },
+  "closures": [],
+  "min_gaps": [],
+  "precedence": []
+}

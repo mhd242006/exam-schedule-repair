@@ -1,0 +1,69 @@
+{
+  "id": "restore",
+  "num_slots": 2,
+  "rooms": [
+    {
+      "id": "R1",
+      "capacity": 80,
+      "features": [],
+      "available_slots": [
+        1,
+        2
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "A",
+      "students": 20,
+      "duration": 1,
+      "instructor": "P1",
+      "groups": [],
+      "required_features": [],
+      "allowed_slots": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "B",
+      "students": 20,
+      "duration": 1,
+      "instructor": "P2",
+      "groups": [],
+      "required_features": [],
+      "allowed_slots": [
+        1
+      ]
+    }
+  ],
+  "instructors": [
+    {
+      "id": "P1",
+      "available_slots": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "P2",
+      "available_slots": [
+        1,
+        2
+      ]
+    }
+  ],
+  "original_schedule": {
+    "A": [
+      2,
+      "R1"
+    ],
+    "B": [
+      1,
+      "R1"
+    ]
+  },
+  "closures": [],
+  "min_gaps": [],
+  "precedence": []
+}

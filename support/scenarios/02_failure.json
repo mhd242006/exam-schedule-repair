@@ -1,0 +1,8 @@
+{
+  "instance": "../instances/07_swap_trap.json",
+  "closure_batches": [
+    [{"room_id": "R1", "slots": [1]}],
+    [{"room_id": "R2", "slots": [1]}]
+  ],
+  "config": {"seed": 0, "max_nodes": 100000, "max_evaluations": 100}
+}

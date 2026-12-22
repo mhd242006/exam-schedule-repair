@@ -1,0 +1,9 @@
+{
+  "instance": "../instances/01_tutorial.json",
+  "closure_batches": [
+    [{"room_id": "R2", "slots": [1]}],
+    [{"room_id": "R2", "slots": [2]}],
+    []
+  ],
+  "config": {"seed": 0, "max_nodes": 100000, "max_evaluations": 1000, "alpha": 0.995}
+}

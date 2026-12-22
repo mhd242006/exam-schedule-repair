@@ -1,0 +1,24 @@
+{
+  "max_nodes": 100000,
+  "max_evaluations": 3000,
+  "min_temperature": 1e-06,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cooling": {
+    "fast": 0.99,
+    "slow": 0.998
+  },
+  "main_instances": [
+    "01_tutorial.json",
+    "02_medium.json",
+    "03_challenging.json",
+    "04_precedence_chain.json",
+    "05_unsat_nonempty.json",
+    "06_empty_domain.json"
+  ]
+}

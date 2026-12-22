@@ -1,0 +1,26 @@
+{
+  "01_tutorial.json": {
+    "exact_optimum": 3,
+    "enumerated_states": 1452,
+    "feasible_states": 126,
+    "method": "complete Cartesian enumeration"
+  },
+  "07_swap_trap.json": {
+    "exact_optimum": 0,
+    "enumerated_states": 4,
+    "feasible_states": 2,
+    "method": "complete Cartesian enumeration"
+  },
+  "08_backtrack_restore.json": {
+    "exact_optimum": 0,
+    "enumerated_states": 2,
+    "feasible_states": 1,
+    "method": "complete Cartesian enumeration"
+  },
+  "09_no_neighbors.json": {
+    "exact_optimum": 0,
+    "enumerated_states": 1,
+    "feasible_states": 1,
+    "method": "complete Cartesian enumeration"
+  }
+}

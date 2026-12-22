@@ -1,0 +1,733 @@
+{
+  "id": "03_challenging",
+  "num_slots": 10,
+  "rooms": [
+    {
+      "id": "R1",
+      "capacity": 35,
+      "features": [
+        "projector"
+      ],
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "R2",
+      "capacity": 55,
+      "features": [
+        "projector"
+      ],
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "R3",
+      "capacity": 75,
+      "features": [
+        "projector"
+      ],
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "R4",
+      "capacity": 95,
+      "features": [
+        "projector",
+        "lab"
+      ],
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "E01",
+      "students": 65,
+      "duration": 2,
+      "instructor": "P3",
+      "groups": [
+        "G0"
+      ],
+      "required_features": [
+        "lab"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E02",
+      "students": 35,
+      "duration": 1,
+      "instructor": "P5",
+      "groups": [
+        "G1"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "E03",
+      "students": 35,
+      "duration": 1,
+      "instructor": "P1",
+      "groups": [
+        "G4"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E04",
+      "students": 65,
+      "duration": 1,
+      "instructor": "P0",
+      "groups": [
+        "G3"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E05",
+      "students": 35,
+      "duration": 2,
+      "instructor": "P2",
+      "groups": [
+        "G4"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E06",
+      "students": 45,
+      "duration": 1,
+      "instructor": "P2",
+      "groups": [
+        "G1"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E07",
+      "students": 45,
+      "duration": 1,
+      "instructor": "P1",
+      "groups": [
+        "G0"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "E08",
+      "students": 25,
+      "duration": 1,
+      "instructor": "P5",
+      "groups": [
+        "G5"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        2,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "E09",
+      "students": 25,
+      "duration": 2,
+      "instructor": "P2",
+      "groups": [
+        "G1"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "E10",
+      "students": 25,
+      "duration": 1,
+      "instructor": "P1",
+      "groups": [
+        "G5"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E11",
+      "students": 55,
+      "duration": 1,
+      "instructor": "P2",
+      "groups": [
+        "G4"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "E12",
+      "students": 55,
+      "duration": 1,
+      "instructor": "P4",
+      "groups": [
+        "G2"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E13",
+      "students": 25,
+      "duration": 2,
+      "instructor": "P4",
+      "groups": [
+        "G2"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E14",
+      "students": 55,
+      "duration": 1,
+      "instructor": "P4",
+      "groups": [
+        "G4"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "E15",
+      "students": 45,
+      "duration": 1,
+      "instructor": "P1",
+      "groups": [
+        "G0"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E16",
+      "students": 25,
+      "duration": 1,
+      "instructor": "P3",
+      "groups": [
+        "G1"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E17",
+      "students": 35,
+      "duration": 2,
+      "instructor": "P4",
+      "groups": [
+        "G2"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "E18",
+      "students": 55,
+      "duration": 1,
+      "instructor": "P1",
+      "groups": [
+        "G4"
+      ],
+      "required_features": [
+        "projector"
+      ],
+      "allowed_slots": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "instructors": [
+    {
+      "id": "P3",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "P5",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "P1",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "P0",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "P2",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "P4",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "original_schedule": {
+    "E01": [
+      8,
+      "R4"
+    ],
+    "E02": [
+      2,
+      "R2"
+    ],
+    "E03": [
+      6,
+      "R4"
+    ],
+    "E04": [
+      10,
+      "R3"
+    ],
+    "E05": [
+      1,
+      "R1"
+    ],
+    "E06": [
+      9,
+      "R3"
+    ],
+    "E07": [
+      7,
+      "R2"
+    ],
+    "E08": [
+      9,
+      "R1"
+    ],
+    "E09": [
+      7,
+      "R3"
+    ],
+    "E10": [
+      8,
+      "R1"
+    ],
+    "E11": [
+      10,
+      "R4"
+    ],
+    "E12": [
+      7,
+      "R4"
+    ],
+    "E13": [
+      9,
+      "R2"
+    ],
+    "E14": [
+      8,
+      "R2"
+    ],
+    "E15": [
+      5,
+      "R3"
+    ],
+    "E16": [
+      4,
+      "R3"
+    ],
+    "E17": [
+      4,
+      "R1"
+    ],
+    "E18": [
+      4,
+      "R4"
+    ]
+  },
+  "closures": [
+    {
+      "room_id": "R2",
+      "slots": [
+        7
+      ]
+    }
+  ],
+  "min_gaps": [
+    {
+      "a": "E03",
+      "b": "E05",
+      "free_slots": 1
+    },
+    {
+      "a": "E04",
+      "b": "E10",
+      "free_slots": 1
+    },
+    {
+      "a": "E06",
+      "b": "E07",
+      "free_slots": 1
+    },
+    {
+      "a": "E10",
+      "b": "E16",
+      "free_slots": 1
+    },
+    {
+      "a": "E12",
+      "b": "E13",
+      "free_slots": 1
+    }
+  ],
+  "precedence": [
+    {
+      "before": "E01",
+      "after": "E11",
+      "free_slots": 0
+    },
+    {
+      "before": "E02",
+      "after": "E18",
+      "free_slots": 0
+    },
+    {
+      "before": "E17",
+      "after": "E03",
+      "free_slots": 0
+    },
+    {
+      "before": "E08",
+      "after": "E11",
+      "free_slots": 0
+    },
+    {
+      "before": "E14",
+      "after": "E08",
+      "free_slots": 0
+    },
+    {
+      "before": "E17",
+      "after": "E12",
+      "free_slots": 0
+    },
+    {
+      "before": "E14",
+      "after": "E13",
+      "free_slots": 0
+    },
+    {
+      "before": "E15",
+      "after": "E13",
+      "free_slots": 0
+    },
+    {
+      "before": "E15",
+      "after": "E14",
+      "free_slots": 0
+    }
+  ]
+}

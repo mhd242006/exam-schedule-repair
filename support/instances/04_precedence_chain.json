@@ -1,0 +1,236 @@
+{
+  "id": "chain",
+  "num_slots": 7,
+  "rooms": [
+    {
+      "id": "R1",
+      "capacity": 80,
+      "features": [],
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "R2",
+      "capacity": 80,
+      "features": [],
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "A",
+      "students": 20,
+      "duration": 1,
+      "instructor": "P0",
+      "groups": [],
+      "required_features": [],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "B",
+      "students": 20,
+      "duration": 1,
+      "instructor": "P1",
+      "groups": [],
+      "required_features": [],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "C",
+      "students": 20,
+      "duration": 1,
+      "instructor": "P2",
+      "groups": [],
+      "required_features": [],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "D",
+      "students": 20,
+      "duration": 1,
+      "instructor": "P3",
+      "groups": [],
+      "required_features": [],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "E",
+      "students": 20,
+      "duration": 1,
+      "instructor": "P4",
+      "groups": [],
+      "required_features": [],
+      "allowed_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "instructors": [
+    {
+      "id": "P0",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "P1",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "P2",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "P3",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "P4",
+      "available_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "original_schedule": {
+    "A": [
+      1,
+      "R1"
+    ],
+    "B": [
+      2,
+      "R1"
+    ],
+    "C": [
+      3,
+      "R1"
+    ],
+    "D": [
+      4,
+      "R1"
+    ],
+    "E": [
+      5,
+      "R1"
+    ]
+  },
+  "closures": [
+    {
+      "room_id": "R1",
+      "slots": [
+        3
+      ]
+    }
+  ],
+  "min_gaps": [],
+  "precedence": [
+    {
+      "before": "A",
+      "after": "B",
+      "free_slots": 0
+    },
+    {
+      "before": "B",
+      "after": "C",
+      "free_slots": 0
+    },
+    {
+      "before": "C",
+      "after": "D",
+      "free_slots": 0
+    },
+    {
+      "before": "D",
+      "after": "E",
+      "free_slots": 0
+    }
+  ]
+}

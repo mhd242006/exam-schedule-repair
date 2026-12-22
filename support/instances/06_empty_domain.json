@@ -1,0 +1,58 @@
+{
+  "id": "empty_domain",
+  "num_slots": 2,
+  "rooms": [
+    {
+      "id": "LAB",
+      "capacity": 80,
+      "features": [
+        "lab"
+      ],
+      "available_slots": [
+        1,
+        2
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "A",
+      "students": 20,
+      "duration": 2,
+      "instructor": "P1",
+      "groups": [],
+      "required_features": [
+        "lab"
+      ],
+      "allowed_slots": [
+        1,
+        2
+      ]
+    }
+  ],
+  "instructors": [
+    {
+      "id": "P1",
+      "available_slots": [
+        1,
+        2
+      ]
+    }
+  ],
+  "original_schedule": {
+    "A": [
+      1,
+      "LAB"
+    ]
+  },
+  "closures": [
+    {
+      "room_id": "LAB",
+      "slots": [
+        2
+      ]
+    }
+  ],
+  "min_gaps": [],
+  "precedence": []
+}
