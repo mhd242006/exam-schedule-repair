@@ -1,0 +1,542 @@
+{
+  "status": "UNSAT",
+  "completed_stages": 1,
+  "final_assignment": {
+    "A": [
+      1,
+      "R1"
+    ],
+    "B": [
+      1,
+      "R2"
+    ]
+  },
+  "stages": [
+    {
+      "index": 0,
+      "before": {
+        "A": [
+          1,
+          "R1"
+        ],
+        "B": [
+          1,
+          "R2"
+        ]
+      },
+      "closures": [],
+      "baseline": {
+        "status": "SOLVED",
+        "assignment": {
+          "A": [
+            1,
+            "R1"
+          ],
+          "B": [
+            1,
+            "R2"
+          ]
+        },
+        "reason": "feasible",
+        "metrics": {
+          "hard_violations": 0,
+          "changed_exams": 0,
+          "cost": 0
+        },
+        "stats": {
+          "nodes": 3,
+          "backtracks": 0,
+          "constraint_checks": 4,
+          "pruned_values": 1,
+          "objective_evaluations": 0,
+          "accepted_moves": 0,
+          "accepted_worse": 0,
+          "iterations": 0,
+          "ac3_pruned_values": 0
+        },
+        "trace": [
+          {
+            "event": "select",
+            "assignment": {},
+            "domains": {
+              "A": [
+                [
+                  1,
+                  "R1"
+                ],
+                [
+                  1,
+                  "R2"
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  "R1"
+                ],
+                [
+                  1,
+                  "R2"
+                ]
+              ]
+            },
+            "exam": "A"
+          },
+          {
+            "event": "assign",
+            "exam": "A",
+            "value": [
+              1,
+              "R1"
+            ]
+          },
+          {
+            "event": "forward_check",
+            "exam": "A",
+            "assignment": {
+              "A": [
+                1,
+                "R1"
+              ]
+            },
+            "before": {
+              "A": [
+                [
+                  1,
+                  "R1"
+                ],
+                [
+                  1,
+                  "R2"
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  "R1"
+                ],
+                [
+                  1,
+                  "R2"
+                ]
+              ]
+            },
+            "after": {
+              "A": [
+                [
+                  1,
+                  "R1"
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  "R2"
+                ]
+              ]
+            }
+          },
+          {
+            "event": "select",
+            "assignment": {
+              "A": [
+                1,
+                "R1"
+              ]
+            },
+            "domains": {
+              "A": [
+                [
+                  1,
+                  "R1"
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  "R2"
+                ]
+              ]
+            },
+            "exam": "B"
+          },
+          {
+            "event": "assign",
+            "exam": "B",
+            "value": [
+              1,
+              "R2"
+            ]
+          },
+          {
+            "event": "forward_check",
+            "exam": "B",
+            "assignment": {
+              "A": [
+                1,
+                "R1"
+              ],
+              "B": [
+                1,
+                "R2"
+              ]
+            },
+            "before": {
+              "A": [
+                [
+                  1,
+                  "R1"
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  "R2"
+                ]
+              ]
+            },
+            "after": {
+              "A": [
+                [
+                  1,
+                  "R1"
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  "R2"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "hill_climbing": {
+        "status": "SOLVED",
+        "assignment": {
+          "A": [
+            1,
+            "R1"
+          ],
+          "B": [
+            1,
+            "R2"
+          ]
+        },
+        "reason": "zero_cost",
+        "metrics": {
+          "hard_violations": 0,
+          "changed_exams": 0,
+          "cost": 0
+        },
+        "stats": {
+          "nodes": 0,
+          "backtracks": 0,
+          "constraint_checks": 0,
+          "pruned_values": 0,
+          "objective_evaluations": 1,
+          "accepted_moves": 0,
+          "accepted_worse": 0,
+          "iterations": 0,
+          "ac3_pruned_values": 0
+        },
+        "trace": [
+          {
+            "event": "initial",
+            "state": {
+              "A": [
+                1,
+                "R1"
+              ],
+              "B": [
+                1,
+                "R2"
+              ]
+            },
+            "metrics": {
+              "hard_violations": 0,
+              "changed_exams": 0,
+              "cost": 0
+            },
+            "evaluations": 1
+          }
+        ]
+      },
+      "simulated_annealing": {
+        "status": "SOLVED",
+        "assignment": {
+          "A": [
+            1,
+            "R1"
+          ],
+          "B": [
+            1,
+            "R2"
+          ]
+        },
+        "reason": "zero_cost",
+        "metrics": {
+          "hard_violations": 0,
+          "changed_exams": 0,
+          "cost": 0
+        },
+        "stats": {
+          "nodes": 0,
+          "backtracks": 0,
+          "constraint_checks": 0,
+          "pruned_values": 0,
+          "objective_evaluations": 1,
+          "accepted_moves": 0,
+          "accepted_worse": 0,
+          "iterations": 0,
+          "ac3_pruned_values": 0
+        },
+        "trace": [
+          {
+            "event": "initial",
+            "state": {
+              "A": [
+                1,
+                "R1"
+              ],
+              "B": [
+                1,
+                "R2"
+              ]
+            },
+            "metrics": {
+              "hard_violations": 0,
+              "changed_exams": 0,
+              "cost": 0
+            },
+            "evaluations": 1
+          }
+        ]
+      },
+      "selected_method": "bt_mrv_fc",
+      "assignment": {
+        "A": [
+          1,
+          "R1"
+        ],
+        "B": [
+          1,
+          "R2"
+        ]
+      },
+      "metrics": {
+        "hard_violations": 0,
+        "changed_exams": 0,
+        "cost": 0
+      },
+      "status": "SOLVED"
+    },
+    {
+      "index": 1,
+      "before": {
+        "A": [
+          1,
+          "R1"
+        ],
+        "B": [
+          1,
+          "R2"
+        ]
+      },
+      "closures": [
+        {
+          "room_id": "R1",
+          "slots": [
+            1
+          ]
+        }
+      ],
+      "baseline": {
+        "status": "UNSAT",
+        "assignment": null,
+        "reason": "exhausted",
+        "metrics": null,
+        "stats": {
+          "nodes": 1,
+          "backtracks": 1,
+          "constraint_checks": 1,
+          "pruned_values": 1,
+          "objective_evaluations": 0,
+          "accepted_moves": 0,
+          "accepted_worse": 0,
+          "iterations": 0,
+          "ac3_pruned_values": 0
+        },
+        "trace": [
+          {
+            "event": "select",
+            "assignment": {},
+            "domains": {
+              "A": [
+                [
+                  1,
+                  "R2"
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  "R2"
+                ]
+              ]
+            },
+            "exam": "A"
+          },
+          {
+            "event": "assign",
+            "exam": "A",
+            "value": [
+              1,
+              "R2"
+            ]
+          },
+          {
+            "event": "forward_check",
+            "exam": "A",
+            "assignment": {
+              "A": [
+                1,
+                "R2"
+              ]
+            },
+            "before": {
+              "A": [
+                [
+                  1,
+                  "R2"
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  "R2"
+                ]
+              ]
+            },
+            "after": null
+          },
+          {
+            "event": "undo",
+            "exam": "A"
+          }
+        ]
+      },
+      "hill_climbing": null,
+      "simulated_annealing": null,
+      "selected_method": null,
+      "assignment": null,
+      "metrics": null,
+      "status": "UNSAT"
+    }
+  ],
+  "_repairlab": {
+    "kind": "sequence",
+    "scenario": {
+      "instance": "../instances/07_swap_trap.json",
+      "closure_batches": [
+        [
+          {
+            "room_id": "R1",
+            "slots": [
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "room_id": "R2",
+            "slots": [
+              1
+            ]
+          }
+        ]
+      ],
+      "config": {
+        "seed": 0,
+        "max_nodes": 100000,
+        "max_evaluations": 100
+      }
+    },
+    "trace_requested": true,
+    "instance": {
+      "id": "swap_trap",
+      "num_slots": 1,
+      "rooms": [
+        {
+          "id": "R1",
+          "capacity": 80,
+          "features": [],
+          "available_slots": [
+            1
+          ]
+        },
+        {
+          "id": "R2",
+          "capacity": 80,
+          "features": [],
+          "available_slots": [
+            1
+          ]
+        }
+      ],
+      "exams": [
+        {
+          "id": "A",
+          "students": 20,
+          "duration": 1,
+          "instructor": "P1",
+          "groups": [],
+          "required_features": [],
+          "allowed_slots": [
+            1
+          ]
+        },
+        {
+          "id": "B",
+          "students": 20,
+          "duration": 1,
+          "instructor": "P2",
+          "groups": [],
+          "required_features": [],
+          "allowed_slots": [
+            1
+          ]
+        }
+      ],
+      "instructors": [
+        {
+          "id": "P1",
+          "available_slots": [
+            1
+          ]
+        },
+        {
+          "id": "P2",
+          "available_slots": [
+            1
+          ]
+        }
+      ],
+      "original_schedule": {
+        "A": [
+          1,
+          "R1"
+        ],
+        "B": [
+          1,
+          "R2"
+        ]
+      },
+      "closures": [],
+      "min_gaps": [],
+      "precedence": []
+    },
+    "submission_sha256": "c17e21defd2c19f9eaa4328f2cd1444517851aa06e4c18945fdba0583a45d9a4"
+  }
+}

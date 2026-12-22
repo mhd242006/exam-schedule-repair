@@ -1,0 +1,235 @@
+{
+  "status": "SOLVED",
+  "assignment": {
+    "A": [
+      1,
+      "R1"
+    ],
+    "B": [
+      1,
+      "R2"
+    ]
+  },
+  "reason": "zero_cost",
+  "metrics": {
+    "hard_violations": 0,
+    "changed_exams": 0,
+    "cost": 0
+  },
+  "stats": {
+    "nodes": 0,
+    "backtracks": 0,
+    "constraint_checks": 0,
+    "pruned_values": 0,
+    "objective_evaluations": 4,
+    "accepted_moves": 2,
+    "accepted_worse": 1,
+    "iterations": 3,
+    "ac3_pruned_values": 0
+  },
+  "trace": [
+    {
+      "event": "initial",
+      "state": {
+        "A": [
+          1,
+          "R2"
+        ],
+        "B": [
+          1,
+          "R1"
+        ]
+      },
+      "metrics": {
+        "hard_violations": 0,
+        "changed_exams": 2,
+        "cost": 2
+      },
+      "evaluations": 1
+    },
+    {
+      "event": "proposal",
+      "step": 0,
+      "before": {
+        "A": [
+          1,
+          "R2"
+        ],
+        "B": [
+          1,
+          "R1"
+        ]
+      },
+      "candidate": {
+        "A": [
+          1,
+          "R1"
+        ],
+        "B": [
+          1,
+          "R1"
+        ]
+      },
+      "delta": 2,
+      "temperature": 3.0,
+      "u": 0.5926409106271656,
+      "accepted": false,
+      "evaluations": 2
+    },
+    {
+      "event": "proposal",
+      "step": 1,
+      "before": {
+        "A": [
+          1,
+          "R2"
+        ],
+        "B": [
+          1,
+          "R1"
+        ]
+      },
+      "candidate": {
+        "A": [
+          1,
+          "R1"
+        ],
+        "B": [
+          1,
+          "R1"
+        ]
+      },
+      "delta": 2,
+      "temperature": 2.985,
+      "u": 0.36995516654807925,
+      "accepted": true,
+      "evaluations": 3
+    },
+    {
+      "event": "proposal",
+      "step": 2,
+      "before": {
+        "A": [
+          1,
+          "R1"
+        ],
+        "B": [
+          1,
+          "R1"
+        ]
+      },
+      "candidate": {
+        "A": [
+          1,
+          "R1"
+        ],
+        "B": [
+          1,
+          "R2"
+        ]
+      },
+      "delta": -4,
+      "temperature": 2.970075,
+      "u": 0.625720304108054,
+      "accepted": true,
+      "evaluations": 4
+    }
+  ],
+  "_repairlab": {
+    "kind": "run",
+    "instance": {
+      "id": "swap_trap",
+      "num_slots": 1,
+      "rooms": [
+        {
+          "id": "R1",
+          "capacity": 80,
+          "features": [],
+          "available_slots": [
+            1
+          ]
+        },
+        {
+          "id": "R2",
+          "capacity": 80,
+          "features": [],
+          "available_slots": [
+            1
+          ]
+        }
+      ],
+      "exams": [
+        {
+          "id": "A",
+          "students": 20,
+          "duration": 1,
+          "instructor": "P1",
+          "groups": [],
+          "required_features": [],
+          "allowed_slots": [
+            1
+          ]
+        },
+        {
+          "id": "B",
+          "students": 20,
+          "duration": 1,
+          "instructor": "P2",
+          "groups": [],
+          "required_features": [],
+          "allowed_slots": [
+            1
+          ]
+        }
+      ],
+      "instructors": [
+        {
+          "id": "P1",
+          "available_slots": [
+            1
+          ]
+        },
+        {
+          "id": "P2",
+          "available_slots": [
+            1
+          ]
+        }
+      ],
+      "original_schedule": {
+        "A": [
+          1,
+          "R1"
+        ],
+        "B": [
+          1,
+          "R2"
+        ]
+      },
+      "closures": [],
+      "min_gaps": [],
+      "precedence": []
+    },
+    "method": "simulated_annealing",
+    "config": {
+      "seed": 3,
+      "max_nodes": 100000,
+      "max_evaluations": 10000,
+      "alpha": 0.995,
+      "trace": true,
+      "initial_assignment": {
+        "A": [
+          1,
+          "R2"
+        ],
+        "B": [
+          1,
+          "R1"
+        ]
+      }
+    },
+    "trace_requested": true,
+    "submission_sha256": "c17e21defd2c19f9eaa4328f2cd1444517851aa06e4c18945fdba0583a45d9a4"
+  },
+  "wall_seconds": 6.287499991231016e-05
+}

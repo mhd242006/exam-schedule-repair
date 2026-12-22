@@ -1,0 +1,44 @@
+{
+  "term": "پاییز ۱۴۰۵",
+  "quick": false,
+  "bonus": true,
+  "run_count": 173,
+  "settings": {
+    "max_nodes": 100000,
+    "max_evaluations": 3000,
+    "min_temperature": 1e-06,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "cooling": {
+      "fast": 0.99,
+      "slow": 0.998
+    },
+    "main_instances": [
+      "01_tutorial.json",
+      "02_medium.json",
+      "03_challenging.json",
+      "04_precedence_chain.json",
+      "05_unsat_nonempty.json",
+      "06_empty_domain.json"
+    ]
+  },
+  "python": "3.14.4",
+  "platform": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "input_sha256": {
+    "01_tutorial.json": "a6943eaa64027c990d41279716995aaa36611e0a1879a3b97e37cde7c79cd8c8",
+    "02_medium.json": "82c6a332864c0eccd12cb29ae5556344042958eb1678655cd6069284a056c4a6",
+    "03_challenging.json": "80f2bcd274e9fd49015d80b5be7258869b8bb442bdd8db623a0ce8cca37ee261",
+    "04_precedence_chain.json": "ab59665aac03154f5506fc4d7e4a1a2f7dda3c3f6147a5464aaccf64edde9d81",
+    "05_unsat_nonempty.json": "2a0745860a66f830a57b779b8aac5ad9d8d58e7c255335e2b93e6ee31fdab0ec",
+    "06_empty_domain.json": "6dab3a9d2d2bb07033bda829160c345c542019948dd8b8269a3548bc29f42ecb",
+    "07_swap_trap.json": "d36aee6b331512ce15e52f52179ed98e3d3559306f5fb839c09647a88f16078a"
+  },
+  "submission_sha256": "c17e21defd2c19f9eaa4328f2cd1444517851aa06e4c18945fdba0583a45d9a4",
+  "frozen_starts_sha256": "8286384f0f1b5b8435b2188744cdc6ee9c2f61629cfafbebd13cbd277a84c3f3",
+  "note": "زمان اجرا به رایانه بستگی دارد. کیفیت برنامه‌ی امتحانات و درستی الگوریتم نیز در ارزیابی بررسی می‌شوند."
+}
