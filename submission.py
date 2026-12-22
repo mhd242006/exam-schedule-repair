@@ -5,6 +5,9 @@ complete contract. Leave the instance and other input data unchanged.
 """
 from __future__ import annotations
 
+import math
+import random
+
 
 def _is_valid_value(value):
     return (
@@ -46,6 +49,23 @@ def _empty_stats():
         "iterations": 0,
         "ac3_pruned_values": 0,
     }
+
+
+def _validate_positive_int(value, name):
+    if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+        raise ValueError(f"{name} must be a positive integer.")
+    return value
+
+
+def _validate_finite_positive(value, name):
+    if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+            or value <= 0
+    ):
+        raise ValueError(f"{name} must be a positive finite number.")
+    return float(value)
 
 
 def build_domains(instance):
@@ -175,13 +195,57 @@ def evaluate(instance, assignment):
     }
 
 
+def _evaluate_move_unchecked(instance, exam_ids, state, exam, new_value, current_metrics):
+    old_value = state[exam]
+    if old_value == new_value:
+        return {
+            "hard_violations": current_metrics["hard_violations"],
+            "changed_exams": current_metrics["changed_exams"],
+            "cost": current_metrics["cost"],
+        }
+
+    old_h = 0
+    new_h = 0
+    for other in exam_ids:
+        if other == exam:
+            continue
+        other_val = state[other]
+        old_h += len(pair_conflicts(instance, exam, old_value, other, other_val))
+        new_h += len(pair_conflicts(instance, exam, new_value, other, other_val))
+
+    hard_violations = current_metrics["hard_violations"] - old_h + new_h
+    orig_val = instance["original_schedule"][exam]
+    old_changed = 1 if old_value != orig_val else 0
+    new_changed = 1 if new_value != orig_val else 0
+    changed_exams = current_metrics["changed_exams"] - old_changed + new_changed
+    cost = (len(exam_ids) + 1) * hard_violations + changed_exams
+
+    return {
+        "hard_violations": hard_violations,
+        "changed_exams": changed_exams,
+        "cost": cost,
+    }
+
+
 def evaluate_move(instance, state, exam, new_value, current_metrics):
     """Update all metrics by checking only the pairs that include exam.
 
     current_metrics must describe state before the move. See support/API.md.
     """
-    # TODO: Implement this function.
-    raise NotImplementedError('تابع evaluate_move را در submission.py تکمیل کنید.')
+    if not isinstance(state, dict):
+        raise ValueError("State must be a dict.")
+
+    exam_ids = [item["id"] for item in instance["exams"]]
+    if set(state.keys()) != set(exam_ids) or exam not in state:
+        raise ValueError(f"Invalid state or unknown exam id: {exam!r}")
+
+    domains = build_domains(instance)
+    if not _is_valid_value(new_value) or new_value not in domains[exam]:
+        raise ValueError(f"Invalid value {new_value!r} for exam {exam}.")
+    if not _is_valid_value(state[exam]) or state[exam] not in domains[exam]:
+        raise ValueError(f"Current value {state[exam]!r} for exam {exam} is not in its domain.")
+
+    return _evaluate_move_unchecked(instance, exam_ids, state, exam, new_value, current_metrics)
 
 
 def _select_mrv_with_stats(instance, assignment, domains, stats=None):
@@ -255,22 +319,88 @@ def forward_check(instance, assignment, domains, assigned_exam):
     return _forward_check_with_stats(instance, assignment, domains, assigned_exam, stats=None)
 
 
+def _neighbor_count(exam_ids, domains, state):
+    total = 0
+    for exam_id in exam_ids:
+        cur = state[exam_id]
+        total += sum(1 for value in domains[exam_id] if value != cur)
+    return total
+
+
+def _best_neighbor(instance, domains, state, current_metrics):
+    exam_ids = [exam["id"] for exam in instance["exams"]]
+    best_state = None
+    best_metrics = None
+    eval_count = 0
+
+    for exam_id in exam_ids:
+        old_value = state[exam_id]
+        for candidate_value in domains[exam_id]:
+            if candidate_value == old_value:
+                continue
+            metrics = _evaluate_move_unchecked(
+                instance, exam_ids, state, exam_id, candidate_value, current_metrics
+            )
+            eval_count += 1
+            if best_metrics is None or metrics["cost"] < best_metrics["cost"]:
+                best_metrics = metrics
+                best_state = _copy_assignment(state)
+                best_state[exam_id] = list(candidate_value)
+
+    return best_state, best_metrics, eval_count
+
+
 def hill_step(instance, state):
     """Return the best strictly improving neighbor, or None if there is none."""
-    # TODO: Implement this function.
-    raise NotImplementedError('تابع hill_step را در submission.py تکمیل کنید.')
+    domains = build_domains(instance)
+    current_metrics = evaluate(instance, state)
+    best_state, best_metrics, _ = _best_neighbor(instance, domains, state, current_metrics)
+    if best_metrics is not None and best_metrics["cost"] < current_metrics["cost"]:
+        return best_state
+    return None
+
+
+def _pick_neighbor(instance, domains, state, rng):
+    exam_ids = [exam["id"] for exam in instance["exams"]]
+    total = _neighbor_count(exam_ids, domains, state)
+    if total == 0:
+        return None
+
+    index = rng.randrange(total)
+    cursor = 0
+    for exam_id in exam_ids:
+        cur = state[exam_id]
+        for value in domains[exam_id]:
+            if value == cur:
+                continue
+            if cursor == index:
+                neighbor = _copy_assignment(state)
+                neighbor[exam_id] = list(value)
+                return neighbor, exam_id, list(value)
+            cursor += 1
+    return None
 
 
 def choose_neighbor(instance, state, rng):
     """Sample a neighbor uniformly, or return None when there are no neighbors."""
-    # TODO: Implement this function.
-    raise NotImplementedError('تابع choose_neighbor را در submission.py تکمیل کنید.')
+    domains = build_domains(instance)
+    picked = _pick_neighbor(instance, domains, state, rng)
+    return None if picked is None else picked[0]
 
 
 def accept_move(delta, temperature, u):
     """Return a bool. Use a positive, finite temperature and u in [0, 1)."""
-    # TODO: Implement this function.
-    raise NotImplementedError('تابع accept_move را در submission.py تکمیل کنید.')
+    temp = _validate_finite_positive(temperature, "temperature")
+    if (
+            isinstance(u, bool)
+            or not isinstance(u, (int, float))
+            or not math.isfinite(u)
+            or not (0.0 <= u < 1.0)
+    ):
+        raise ValueError("u must be a finite number in [0, 1).")
+    if delta <= 0:
+        return True
+    return u < math.exp(-delta / temp)
 
 
 def _solve_csp(instance, use_mrv, use_fc, max_nodes, trace_enabled):
@@ -390,6 +520,177 @@ def _solve_csp(instance, use_mrv, use_fc, max_nodes, trace_enabled):
     }
 
 
+def _solve_hill_climbing(
+        instance, domains, current, current_metrics, max_evaluations, trace_enabled
+):
+    exam_ids = [exam["id"] for exam in instance["exams"]]
+    stats = _empty_stats()
+    stats["objective_evaluations"] = 1
+    best_state = _copy_assignment(current)
+    best_metrics = dict(current_metrics)
+    trace = []
+
+    if trace_enabled:
+        trace.append({
+            "event": "initial",
+            "state": _copy_assignment(current),
+            "metrics": dict(current_metrics),
+            "evaluations": 1,
+        })
+
+    if best_metrics["cost"] == 0:
+        reason = "zero_cost"
+    else:
+        reason = "evaluation_budget"
+        while True:
+            total_neighbors = _neighbor_count(exam_ids, domains, current)
+            if total_neighbors == 0:
+                reason = "no_neighbors"
+                break
+            if stats["objective_evaluations"] + total_neighbors > max_evaluations:
+                reason = "evaluation_budget"
+                break
+
+            candidate, candidate_metrics, evaluated = _best_neighbor(
+                instance, domains, current, current_metrics
+            )
+            stats["objective_evaluations"] += evaluated
+            stats["iterations"] += 1
+
+            accepted = candidate_metrics["cost"] < current_metrics["cost"]
+            if trace_enabled:
+                trace.append({
+                    "event": "hill_step",
+                    "before": _copy_assignment(current),
+                    "candidate": _copy_assignment(candidate),
+                    "accepted": accepted,
+                    "evaluations": stats["objective_evaluations"],
+                })
+
+            if not accepted:
+                reason = "local_optimum"
+                break
+
+            current = candidate
+            current_metrics = candidate_metrics
+            stats["accepted_moves"] += 1
+            best_state = _copy_assignment(current)
+            best_metrics = dict(current_metrics)
+
+            if best_metrics["cost"] == 0:
+                reason = "zero_cost"
+                break
+
+    status = "SOLVED" if best_metrics["hard_violations"] == 0 else "STOPPED"
+    return {
+        "status": status,
+        "assignment": best_state,
+        "reason": reason,
+        "metrics": best_metrics,
+        "stats": stats,
+        "trace": trace,
+    }
+
+
+def _solve_simulated_annealing(
+        instance,
+        domains,
+        current,
+        current_metrics,
+        max_evaluations,
+        rng,
+        initial_temp,
+        alpha,
+        min_temp,
+        trace_enabled,
+):
+    exam_ids = [exam["id"] for exam in instance["exams"]]
+    stats = _empty_stats()
+    stats["objective_evaluations"] = 1
+    best_state = _copy_assignment(current)
+    best_metrics = dict(current_metrics)
+    trace = []
+
+    if trace_enabled:
+        trace.append({
+            "event": "initial",
+            "state": _copy_assignment(current),
+            "metrics": dict(current_metrics),
+            "evaluations": 1,
+        })
+
+    if best_metrics["cost"] == 0:
+        reason = "zero_cost"
+    elif _neighbor_count(exam_ids, domains, current) == 0:
+        reason = "no_neighbors"
+    else:
+        step = 0
+        reason = "evaluation_budget"
+        while True:
+            if stats["objective_evaluations"] >= max_evaluations:
+                reason = "evaluation_budget"
+                break
+
+            temp = initial_temp * (alpha ** step)
+            if temp < min_temp:
+                reason = "temperature"
+                break
+
+            picked = _pick_neighbor(instance, domains, current, rng)
+            if picked is None:
+                reason = "no_neighbors"
+                break
+            candidate, exam_id, new_value = picked
+            u = rng.random()
+
+            candidate_metrics = _evaluate_move_unchecked(
+                instance, exam_ids, current, exam_id, new_value, current_metrics
+            )
+            stats["objective_evaluations"] += 1
+            stats["iterations"] += 1
+
+            delta = candidate_metrics["cost"] - current_metrics["cost"]
+            accepted = accept_move(delta, temp, u)
+
+            if trace_enabled:
+                trace.append({
+                    "event": "proposal",
+                    "step": step,
+                    "before": _copy_assignment(current),
+                    "candidate": _copy_assignment(candidate),
+                    "delta": delta,
+                    "temperature": temp,
+                    "u": u,
+                    "accepted": accepted,
+                    "evaluations": stats["objective_evaluations"],
+                })
+
+            if accepted:
+                current = candidate
+                current_metrics = candidate_metrics
+                stats["accepted_moves"] += 1
+                if delta > 0:
+                    stats["accepted_worse"] += 1
+                if current_metrics["cost"] < best_metrics["cost"]:
+                    best_state = _copy_assignment(current)
+                    best_metrics = dict(current_metrics)
+                    if best_metrics["cost"] == 0:
+                        reason = "zero_cost"
+                        break
+
+            step += 1
+
+    status = "SOLVED" if best_metrics["hard_violations"] == 0 else "STOPPED"
+    return {
+        "status": status,
+        "assignment": best_state,
+        "reason": reason,
+        "metrics": best_metrics,
+        "stats": stats,
+        "trace": trace,
+    }
+
+
 def solve(instance, method, config=None):
     """Run one of the methods defined in support/API.md.
 
@@ -406,14 +707,73 @@ def solve(instance, method, config=None):
         "bt_mrv_fc": (True, True),
     }
     if method in csp_modes:
-        max_nodes = cfg.get("max_nodes", 100000)
-        if not isinstance(max_nodes, int) or isinstance(max_nodes, bool) or max_nodes <= 0:
-            raise ValueError("max_nodes must be a positive integer.")
+        max_nodes = _validate_positive_int(cfg.get("max_nodes", 100000), "max_nodes")
         use_mrv, use_fc = csp_modes[method]
         return _solve_csp(instance, use_mrv, use_fc, max_nodes, trace_enabled)
 
-    if method in ("hill_climbing", "simulated_annealing", "bt_mrv_fc_ac3"):
-        raise NotImplementedError(f"روش {method} هنوز پیاده‌سازی نشده است.")
+    if method in ("hill_climbing", "simulated_annealing"):
+        max_evaluations = _validate_positive_int(
+            cfg.get("max_evaluations", 10000), "max_evaluations"
+        )
+        exam_ids = [exam["id"] for exam in instance["exams"]]
+        if method == "simulated_annealing":
+            initial_temp = _validate_finite_positive(
+                cfg.get("temperature", len(exam_ids) + 1), "temperature"
+            )
+            alpha = cfg.get("alpha", 0.995)
+            if (
+                    isinstance(alpha, bool)
+                    or not isinstance(alpha, (int, float))
+                    or not math.isfinite(alpha)
+                    or not (0.0 < alpha < 1.0)
+            ):
+                raise ValueError("alpha must be strictly between 0 and 1.")
+            alpha = float(alpha)
+            min_temp = _validate_finite_positive(
+                cfg.get("min_temperature", 0.000001), "min_temperature"
+            )
+            if min_temp >= initial_temp:
+                raise ValueError("min_temperature must be lower than temperature.")
+
+        domains = build_domains(instance)
+        if any(not domains[eid] for eid in exam_ids):
+            return {
+                "status": "UNSAT",
+                "assignment": None,
+                "reason": "empty_domain",
+                "metrics": None,
+                "stats": _empty_stats(),
+                "trace": [],
+            }
+
+        rng = random.Random(cfg.get("seed", 0))
+        initial = cfg.get("initial_assignment")
+        if initial is None:
+            current = {eid: list(rng.choice(domains[eid])) for eid in exam_ids}
+            current_metrics = evaluate(instance, current)
+        else:
+            current_metrics = evaluate(instance, initial)
+            current = _copy_assignment(initial)
+
+        if method == "hill_climbing":
+            return _solve_hill_climbing(
+                instance, domains, current, current_metrics, max_evaluations, trace_enabled
+            )
+        return _solve_simulated_annealing(
+            instance,
+            domains,
+            current,
+            current_metrics,
+            max_evaluations,
+            rng,
+            initial_temp,
+            alpha,
+            min_temp,
+            trace_enabled,
+        )
+
+    if method == "bt_mrv_fc_ac3":
+        raise NotImplementedError("روش bt_mrv_fc_ac3 هنوز پیاده‌سازی نشده است.")
 
     raise ValueError(f"Unknown method: {method}")
 
